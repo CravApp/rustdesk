@@ -99,7 +99,10 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId "com.carriez.flutter_hbb"
+        // Fork (CravApp): own applicationId so it installs side by side with the official
+        // RustDesk (com.carriez.flutter_hbb). The Kotlin namespace/classes stay com.carriez.flutter_hbb
+        // because librustdesk.so calls JNI on com/carriez/flutter_hbb/* classes.
+        applicationId "com.cravapp.rustdeskquest"
         minSdkVersion 22
         targetSdkVersion 36
         versionCode flutterVersionCode.toInteger()

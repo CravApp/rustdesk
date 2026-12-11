@@ -66,6 +66,12 @@ class FloatingWindowService : Service(), View.OnTouchListener {
     override fun onCreate() {
         super.onCreate()
         windowManager = getSystemService(WINDOW_SERVICE) as WindowManager
+        if (isQuestDevice()) {
+            // Fork (CravApp): no overlay on Quest (it traps Horizon OS window focus).
+            Log.d(logTag, "Quest: floating window disabled")
+            stopSelf()
+            return
+        }
         try {
             if (firstCreate) {
                 firstCreate = false

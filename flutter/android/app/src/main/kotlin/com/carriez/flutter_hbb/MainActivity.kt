@@ -1037,7 +1037,11 @@ class MainActivity : FlutterActivity() {
 
     override fun onStop() {
         super.onStop()
-        val disableFloatingWindow = FFI.getLocalOption("disable-floating-window") == "Y"
+        // Fork (CravApp): never start the floating keep-alive overlay on Quest. On Horizon OS the
+        // SYSTEM_ALERT_WINDOW overlay traps the system window focus while the Quest shares its own
+        // screen (no app drawer, can't leave screen sharing). Capture works without it.
+        val disableFloatingWindow = isQuestDevice() ||
+            FFI.getLocalOption("disable-floating-window") == "Y"
         if (!disableFloatingWindow && MainService.isReady) {
             startService(Intent(this, FloatingWindowService::class.java))
         }

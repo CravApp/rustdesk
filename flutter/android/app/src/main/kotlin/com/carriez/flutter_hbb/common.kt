@@ -26,6 +26,16 @@ import ffi.FFI
 import java.nio.ByteBuffer
 import java.util.*
 
+/**
+ * Fork (CravApp): true on Meta Quest / Horizon OS (manufacturer or brand "Oculus" / "Meta").
+ * Same rule as isQuestDevice in flutter/lib/models/native_model.dart.
+ */
+fun isQuestDevice(): Boolean {
+    val m = (Build.MANUFACTURER ?: "").lowercase(Locale.ROOT)
+    val b = (Build.BRAND ?: "").lowercase(Locale.ROOT)
+    return m.contains("oculus") || m.contains("meta") || b.contains("oculus") || b.contains("meta")
+}
+
 
 // intent action, extra
 const val ACT_REQUEST_MEDIA_PROJECTION = "REQUEST_MEDIA_PROJECTION"

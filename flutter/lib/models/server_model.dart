@@ -332,6 +332,8 @@ class ServerModel with ChangeNotifier {
   }
 
   toggleInput() async {
+    // Fork (CravApp): Quest never requests the accessibility (input) permission.
+    if (isQuestDevice) return;
     if (clients.any((c) => !c.disconnected)) {
       await showClientsMayNotBeChangedAlert(parent.target);
     }
@@ -410,7 +412,10 @@ class ServerModel with ChangeNotifier {
         }
       }
       await checkRequestNotificationPermission();
-      if (bind.mainGetLocalOption(key: kOptionDisableFloatingWindow) != 'Y') {
+      // Fork (CravApp): never ask for the floating window (overlay) on Quest; it traps
+      // Horizon OS window focus while the Quest shares its own screen.
+      if (!isQuestDevice &&
+          bind.mainGetLocalOption(key: kOptionDisableFloatingWindow) != 'Y') {
         await checkFloatingWindowPermission();
       }
       final res = await parent.target?.dialogManager
